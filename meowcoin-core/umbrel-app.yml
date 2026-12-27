@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Meowcoin Core
-version: "30.2.8"
+version: "30.2.8-patch.1"
 tagline: Run a Meowcoin node on your Umbrel
 icon: https://raw.githubusercontent.com/Meowcoin-Foundation/Meowcoin/master/share/pixmaps/meowcoin256.png
 description: >-
@@ -29,7 +29,10 @@ description: >-
 
   The node is the Meowcoin Core release, for x86 and ARM (Raspberry Pi), checked against the
   release's published digests.
-releaseNotes: ""
+releaseNotes: >-
+  The incoming connections setting now names the port to forward on your router: TCP 8790.
+  Meowcoin normally uses 8788, but on umbrelOS another app holds that port, so this node
+  listens on 8790 instead.
 developer: Meowcoin Foundation
 website: https://mewccrypto.com
 dependencies: []
