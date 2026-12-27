@@ -1,0 +1,94 @@
+manifestVersion: 1.1
+id: meowcoin-core
+storage:
+  dataRoot: data
+category: crypto
+name: Meowcoin Core
+version: "30.2.8"
+tagline: Run a Meowcoin node on your Umbrel
+icon: https://raw.githubusercontent.com/Meowcoin-Foundation/Meowcoin/master/share/pixmaps/meowcoin256.png
+description: >-
+  Run your own Meowcoin (MEWC) node with Meowcoin Core. It downloads and checks every block of
+  the Meowcoin network and helps keep it decentralised by relaying blocks and transactions to
+  other nodes.
+
+
+  Meowcoin is mined two ways: MeowPoW on GPUs, and Scrypt merge mined with Litecoin. The
+  dashboard shows the sync, the peers on a globe, the latest blocks with the algorithm that
+  mined each one, and the hashrate and difficulty of both algorithms. To mine MeowPoW with your
+  own GPUs, install the Meowcoin Solo Pool app, which takes its work from this node.
+
+
+  The Wallet tab creates a wallet, receives with a QR code, sends, shows an address's private
+  key or adds one from another wallet, encrypts the wallet, and downloads or restores a backup.
+
+
+  The first sync takes several hours: there are more than two million blocks, and every one is
+  verified. Leave the app running until it has caught up.
+
+
+  The node is the Meowcoin Core release, for x86 and ARM (Raspberry Pi), checked against the
+  release's published digests.
+releaseNotes: ""
+developer: Meowcoin Foundation
+website: https://mewccrypto.com
+dependencies: []
+repo: https://github.com/Meowcoin-Foundation/Meowcoin
+support: https://github.com/Meowcoin-Foundation/Meowcoin/issues
+
+port: 7880
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "5s"
+    endpoint: "web:3000/api/widget/stats"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Connections"
+          text: "12"
+          subtext: "peers"
+        - title: "Mempool"
+          text: "1.2"
+          subtext: "kB"
+        - title: "MeowPoW"
+          text: "1.2"
+          subtext: "TH/s"
+        - title: "Block"
+          text: "2202937"
+          subtext: "main"
+  - id: "sync"
+    type: "text-with-progress"
+    refresh: "2s"
+    endpoint: "web:3000/api/widget/sync"
+    link: ""
+    example:
+      type: "text-with-progress"
+      link: ""
+      title: "Blockchain sync"
+      text: "83%"
+      progressLabel: "Block 1,830,000 of 2,202,937"
+      progress: 0.83
+# The chain can be downloaded again; the wallet cannot. The wallet folder stays in backups.
+backupIgnore:
+  - data/meowcoin/blocks/*
+  - data/meowcoin/chainstate/*
+  - data/meowcoin/indexes/*
+  - data/meowcoin/debug.log
+  - data/meowcoin/*/blocks/*
+  - data/meowcoin/*/chainstate/*
+  - data/meowcoin/*/indexes/*
+  - data/meowcoin/*/debug.log
+  # Wallet files only pass through here
+  - data/transfer/*
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/meowcoin-umbrel-app-store

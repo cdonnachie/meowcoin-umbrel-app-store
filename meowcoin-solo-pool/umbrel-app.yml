@@ -1,0 +1,48 @@
+manifestVersion: 1.1
+id: meowcoin-solo-pool
+storage:
+  dataRoot: data
+category: crypto
+name: Meowcoin Solo Pool
+version: "1.0.0"
+tagline: Solo mine Meowcoin with your GPUs on your own node
+icon: https://raw.githubusercontent.com/cdonnachie/meowcoin-umbrel-app-store/main/gallery/meowcoin-solo-pool/icon.png
+description: >-
+  A solo mining pool for Meowcoin (MEWC) that takes its work from the Meowcoin Core app on
+  your Umbrel. Point your MeowPoW GPU miners at it, and each logs in with its own Meowcoin
+  address: a block it finds pays that address the reward, less the 40% of the block subsidy
+  that every Meowcoin block pays to the Community Autonomous Fund. There is no pool balance,
+  no payout to wait for and no pool fee.
+
+
+  The pool checks every share and sets each miner's difficulty, so its page shows real
+  hashrates: how to connect a miner, the pool's hashrate, the expected time to a block at
+  that hashrate, each worker's shares and best share, and the blocks found as they mature.
+  Its charts show the hashrate of each worker, accepted and rejected shares, and how close
+  the best shares came to a block, over 24 hours or 7 days. Its Settings set the name
+  written into each block and the difficulty new miners start at.
+
+
+  Only MeowPoW is offered. Meowcoin's Scrypt blocks are merge mined with Litecoin, which
+  needs a Litecoin pool, and a solo miner has little chance against the large Scrypt pools.
+
+
+  The pool makes no connection anywhere but your node. Meowcoin Core has to be fully
+  synchronised before the pool can hand out work.
+releaseNotes: ""
+developer: Craig Donnachie
+website: https://mewccrypto.com
+dependencies:
+  - meowcoin-core
+repo: https://github.com/cdonnachie/meowcoin-solo-pool-docker
+support: https://github.com/cdonnachie/meowcoin-solo-pool-docker/issues
+
+port: 7881
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: Craig Donnachie
+submission: https://github.com/cdonnachie/meowcoin-umbrel-app-store
