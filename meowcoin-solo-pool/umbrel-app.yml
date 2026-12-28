@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Meowcoin Solo Pool
-version: "1.0.1"
+version: "1.0.2"
 tagline: Solo mine Meowcoin with your GPUs on your own node
 icon: https://raw.githubusercontent.com/cdonnachie/meowcoin-umbrel-app-store/main/gallery/meowcoin-solo-pool/icon.png
 description: >-
@@ -30,9 +30,9 @@ description: >-
   The pool makes no connection anywhere but your node. Meowcoin Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  The best share's percentage is now of the network difficulty of the share's own job. The
-  difficulty changes from block to block, so against the current difficulty an older share
-  could show over 100% without having been a block.
+  "Expected time to a block" was half what it should be. MeowPoW and Scrypt each find a block
+  about every two minutes, and the page used one minute. It also asks the node for the MeowPoW
+  hashrate by name, so auxpow=1 in user.conf no longer makes it use Scrypt's.
 developer: Craig Donnachie
 website: https://mewccrypto.com
 dependencies:
