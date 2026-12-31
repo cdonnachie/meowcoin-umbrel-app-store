@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   pool:
-    image: ghcr.io/cdonnachie/meowcoin-solo-pool:1.0.3@sha256:9a2046a56ecd51d7856d65de0ad47d14607f896a792fef629dfe2874be51eabb
+    image: ghcr.io/cdonnachie/meowcoin-solo-pool:1.0.4@sha256:f5d0a30b44a9bfa45030ba1d11cd7cba0d07d8bcb9df44f0d0c90dcf410628dd
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s
